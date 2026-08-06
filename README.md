@@ -5,6 +5,7 @@ Dikembangkan oleh: **Ruang Perpustakaan** ([ruangperpustakaan.com](https://ruang
 
 ---
 
+Panduan juga bisa di lihat melalui video : https://youtu.be/J1mpPpfuKyw
 ## 🛠️ Langkah Pemasangan (Installation)
 
 1. **Unduh & Ekstrak:**
