@@ -1,55 +1,50 @@
-# SLiMS Copy Cataloging Plugin
-Plugin ini digunakan untuk melakukan salin katalog (copy cataloging) antar instansi yang menggunakan platform SLiMS. Ketika pengguna mengklik sebuah judul, SLiMS akan secara otomatis mencari daftar OPAC/katalog yang memiliki koleksi buku tersebut.
+# SLiMS Copy Cataloging Plugin (v1.1.0)
+
+Plugin untuk melakukan salin katalog (*copy cataloging*) secara paralel dari beberapa server OPAC berbasis SLiMS sekaligus dan menyimpannya ke bibliografi lokal.
 
 Dikembangkan oleh: **Ruang Perpustakaan** ([ruangperpustakaan.com](https://ruangperpustakaan.com))
 
 ---
 
-Panduan juga bisa di lihat melalui video : https://youtu.be/J1mpPpfuKyw
-## 🛠️ Langkah Pemasangan (Installation)
+Panduan video penggunaan awal: https://youtu.be/J1mpPpfuKyw
+
+## Persyaratan Sistem
+
+- SLiMS 9 Bulian
+- PHP 7.4 – 8.3+ dengan ekstensi `curl`, `libxml`, `simplexml`, `fileinfo`, dan `mbstring`
+
+## Langkah Pemasangan (Installation)
 
 1. **Unduh & Ekstrak:**
-   Unduh file plugin ini, kemudian ekstrak file ZIP ke dalam direktori `plugins/` yang berada di dalam folder utama SLiMS Anda.
-   
-2. **Pastikan Struktur Direktori:**
-   Pastikan seluruh kode dan berkas plugin berada di dalam direktori dengan nama yang tepat:
+   Salin atau ekstrak folder plugin ke direktori `plugins/` pada instalasi SLiMS Anda:
    ```text
-   slims_root/plugins/SLIMS_COPY/
+   plugins/
+   └── SLIMS-Copy/
+       ├── slims_copy.plugin.php
+       ├── index.php
+       ├── server_list.inc.php
+       └── README.md
+   ```
+2. **Konfigurasi Daftar Server Target (`server_list.inc.php`):**
+   Sesuaikan daftar URL dasar OPAC SLiMS target pada [server_list.inc.php](server_list.inc.php) menggunakan alamat `http://` atau `https://` tanpa akhiran `/index.php`.
+3. **Aktivasi di SLiMS:**
+   - Masuk ke Admin SLiMS → **Sistem → Plugin**.
+   - Cari **SLiMS Copy Cataloging**, lalu ubah statusnya menjadi **Aktif (On)**.
 
-⚙️ Konfigurasi Daftar Katalog (Server List)
-Sebelum atau sesudah aktivasi, Anda dapat menyesuaikan daftar alamat server katalog target di dalam file konfigurasi plugin:
+## Cara Penggunaan
 
-Lokasi File: SLIMS_COPY/server_list.inc.php
+1. Buka modul **Bibliografi → SLiMS Copy**.
+2. Masukkan kata kunci judul, pengarang, atau ISBN lalu klik **Cari di Semua Server**.
+3. Sistem mencari ke seluruh server target secara paralel (`curl_multi`), lalu mengurutkan server yang memiliki hasil di bagian atas.
+4. Centang buku yang sesuai dan klik **Simpan Data Terpilih** untuk menyalin metadata bibliografi, pengarang, subjek, serta gambar sampul (bila tersedia) ke database lokal.
 
-Petunjuk: Buka file tersebut menggunakan text editor, lalu tambahkan baris kode daftar perpustakaan berbasis SLiMS yang ingin dijadikan target pencarian pada variabel array yang tersedia.
+## Catatan Pembaruan (v1.1.0)
 
-🔌 Langkah Aktivasi (Activation)
-1. Masuk ke panel Admin SLiMS Anda.
+- Pencarian multi-server paralel via `curl_multi` dengan timeout 6 detik per server.
+- Penambahan verifikasi session/IP SLiMS, pemeriksaan hak akses (`bibliography:r/w`), token CSRF, validasi TLS (`CURLOPT_SSL_VERIFYPEER`), sanitasi output HTML, serta validasi MIME gambar sampul.
+- Perbaikan penyimpanan sampul buku melalui `Storage::images()` Flysystem SLiMS 9 (prioritas unduhan resolusi penuh `images/docs/` dengan fallback `createthumb.php?width=600`).
+- Pemetaan pengarang, subjek, kolom `biblio`, normalisasi URL target (menghindari duplikasi `/index.php/index.php`), serta pembaruan daftar server aktif di `server_list.inc.php`.
 
-2. Buka modul System (Sistem) pada menu navigasi utama.
+Repositori asli: [ferdyferdyan/SLIMS-Copy](https://github.com/ferdyferdyan/SLIMS-Copy)
 
-3. Pilih sub-menu Plugins.
-
-4. Cari nama plugin SLiMS Copy
-
-5. Ubah status plugin dari Nonaktif menjadi Aktif.
-
-📖 Cara Penggunaan (Usage)
-1. Setelah plugin berhasil diaktifkan, buka modul Bibliography (Bibliografi).
-
-2. Di dalam sub-menu modul tersebut, Anda akan menemukan menu baru bernama SLIMS Copy.
-
-3. Masukkan kata kunci buku di kolom pencarian
-
-4. Plugin akan mulai mencari buku berdasarkan daftar katalog slims yang sudah dimasukkan di server list.php
-
-5. Plih buku yang sesuai kemudian klik simpan data terpilih. Buku tersebut otomatis akan tersimpan di Bibliografi kamu.
-
-6. Silakan gunakan menu tersebut untuk mencari dan menyalin data katalog berdasarkan judul buku secara otomatis.
-
-📄 Lisensi & Kontribusi
-Plugin ini dikembangkan untuk mempermudah pustakawan dalam melakukan pengolahan data bibliografi secara efisien. Didukung penuh oleh ekosistem Ruang Perpustakaan.
-
-*Data bibliografi yang disalin dari katalog lain belum tentu benar, pasti berbeda-beda setiap perpustakaan dan kesesuain aturan bibliografi, cek kembali data sebelum digunakan*
-
-
+*Data bibliografi hasil salin katalog tetap perlu ditinjau kembali oleh pustakawan sesuai pedoman pengatalogan perpustakaan masing-masing.*

@@ -1,28 +1,20 @@
 <?php
 /**
  * @File name : server_list.inc.php
- * Daftar Server SLiMS Target untuk Plugin SLiMS Copy
+ * Daftar Server SLiMS Target untuk Plugin SLiMS Copy.
+ * Gunakan URL dasar OPAC (http:// atau https://) tanpa akhiran /index.php.
  */
 
+defined('INDEX_AUTH') OR die('Direct access not allowed!');
+
 // Reset array agar bersih dari daftar bawaan
-$sysconf['marc_XML_source'] = array();
+$sysconf['marc_XML_source'] = [];
 
-// Daftar server target
-$sysconf['marc_XML_source'][] = array('uri' => 'https://koleksi.perpusblam.id/', 'desc' => 'Perpustakaan Balai Litbang Agama Makassar');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://opac.ushuluddin.uinjkt.ac.id/', 'desc' => 'OPAC Ushuluddin UIN Jakarta');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://opac.usk.ac.id/', 'desc' => 'Perpustakaan Universitas Syiah Kuala');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://perpustakaan.kkp.go.id/', 'desc' => 'Knowledge Repository KKP');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://perpustakaan.kemendagri.go.id/opac/', 'desc' => 'Perpustakaan Kemendagri');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://perpustakaan.kemlu.go.id/', 'desc' => 'Perpustakaan Kemlu');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://mpn.komdigi.go.id/perpus/', 'desc' => 'Perpustakaan Komdigi');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://library.isi-padangpanjang.ac.id/', 'desc' => 'ISI Padang Panjang');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://opac.dpr.go.id/', 'desc' => 'DPR');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://library.binahusada.ac.id/', 'desc' => 'Bina Husada');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://pustaka-bpkxii.org/slims', 'desc' => 'Pustaka BPK XII');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://perpustakaan.anri.go.id/index.php', 'desc' => 'ANRI');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://perpustakaan.ici.ac.id/', 'desc' => 'Citra Nasional');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://elibrary.poltektedc.ac.id/', 'desc' => 'Perpustakaan Politeknik TEDC');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://lib.universitas-bth.ac.id/index.php', 'desc' => 'Bakti Husada');
-$sysconf['marc_XML_source'][] = array('uri' => 'https://opac.peradaban.ac.id/', 'desc' => 'Perpustakaan Peradaban');
-
-?>
+// Daftar server SLiMS aktif (teruji mendukung resultXML & show_detail XML)
+$sysconf['marc_XML_source'][] = ['uri' => 'https://pustaka.kemendikdasmen.go.id/libdikbud/', 'desc' => 'Perpustakaan Pusat Kemendikdasmen RI'];
+$sysconf['marc_XML_source'][] = ['uri' => 'https://pustaka-digital.kemendikdasmen.go.id/', 'desc' => 'Pustaka Digital Kemendikdasmen'];
+$sysconf['marc_XML_source'][] = ['uri' => 'https://perpustakaan.kemendagri.go.id/opac/', 'desc' => 'Perpustakaan Kemendagri'];
+$sysconf['marc_XML_source'][] = ['uri' => 'https://opac.ushuluddin.uinjkt.ac.id/', 'desc' => 'OPAC Ushuluddin UIN Jakarta'];
+$sysconf['marc_XML_source'][] = ['uri' => 'https://library.isi-padangpanjang.ac.id/', 'desc' => 'ISI Padang Panjang'];
+$sysconf['marc_XML_source'][] = ['uri' => 'https://library.unjani.id/', 'desc' => 'Perpustakaan UNJANI'];
+$sysconf['marc_XML_source'][] = ['uri' => 'https://perpus.man2kotamalang.sch.id/', 'desc' => 'Perpustakaan MAN 2 Kota Malang'];
